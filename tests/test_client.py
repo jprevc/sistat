@@ -42,6 +42,17 @@ def test_tables_are_fetched_once(client: Client, fake: FakePxWeb) -> None:
     assert sum(r.url.path.endswith("/Data") for r in fake.requests) == 1
 
 
+def test_tables_refresh_fetches_again(client: Client, fake: FakePxWeb) -> None:
+    client.tables()
+    client.tables(refresh=True)
+    assert sum(r.url.path.endswith("/Data") for r in fake.requests) == 2
+
+
+def test_tables_refresh_is_keyword_only(client: Client) -> None:
+    with pytest.raises(TypeError):
+        client.tables(True)  # type: ignore[call-arg]
+
+
 def test_metadata_accepts_unnormalised_ids(client: Client, fake: FakePxWeb) -> None:
     meta = client.metadata("0156101s")
     assert client.metadata("0156101S.PX") is meta
