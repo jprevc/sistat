@@ -1,4 +1,5 @@
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -12,12 +13,13 @@ FIXTURES = Path(__file__).parent / "fixtures"
 TABLE = "0156101S.px"
 
 
-def load(name: str) -> Any:
+def load(name: str) -> Any:  # Any: parsed JSON, shape unknown until a consumer validates it
+    """Returns the parsed JSON of the named file in the fixtures directory."""
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
-def make_fake(**kwargs: Any) -> FakePxWeb:
-    """Recorded SiStat responses (stations 10,11 x first 2 periods x 13 measures) served as database ``Data``."""
+def make_fake(**kwargs: Any) -> FakePxWeb:  # Any: options forwarded as-is to FakePxWeb
+    """Returns recorded SiStat responses (stations 10,11 x first 2 periods x 13 measures) served as database ``Data``."""
     return FakePxWeb(
         "Data",
         tables=load("tables.json"),
@@ -28,11 +30,13 @@ def make_fake(**kwargs: Any) -> FakePxWeb:
 
 
 @pytest.fixture
-def fake():
+def fake() -> FakePxWeb:
+    """Returns a fake PxWeb server holding the recorded SiStat responses."""
     return make_fake()
 
 
 @pytest.fixture
-def client(fake):
+def client(fake: FakePxWeb) -> Iterator[Client]:
+    """Yields a client wired to the fake server, closed afterwards."""
     with Client(transport=httpx.MockTransport(fake)) as c:
         yield c
