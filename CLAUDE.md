@@ -13,3 +13,7 @@ Uses the five default triage labels: `needs-triage`, `needs-info`, `ready-for-ag
 ### Domain docs
 
 Single-context: one root `GLOSSARY.md` plus `docs/adr/`, both created when first needed. See `docs/agents/domain.md`.
+
+### Checks
+
+The checks CI runs (`.github/workflows/ci.yml`): `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`. While iterating, run one test file: `uv run pytest tests/<file>.py`. Tests marked `live` hit the real API and are skipped unless asked for.
