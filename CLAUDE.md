@@ -16,4 +16,8 @@ Single-context: one root `GLOSSARY.md` plus `docs/adr/`, both created when first
 
 ### Checks
 
-The checks CI runs (`.github/workflows/ci.yml`): `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`. While iterating, run one test file: `uv run pytest tests/<file>.py`. Tests marked `live` hit the real API and are skipped unless asked for.
+The checks CI runs (`.github/workflows/ci.yml`): `uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest`. While iterating, run one test file: `uv run pytest tests/<file>.py`. Tests marked `live` hit the real API and are skipped unless asked for.
+
+## Coding standards
+
+Python code follows [CODING_STANDARDS.md](CODING_STANDARDS.md).
