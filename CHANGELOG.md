@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- `Client.tables()`: `refresh` is now keyword-only; write `tables(refresh=True)`.
+
 ## 0.2.0
 
 The generic PxWeb v1 client now lives in its own package, [`pxweb-client`](https://github.com/jprevc/pxweb),

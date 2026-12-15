@@ -63,7 +63,7 @@ class Client:
 
     # -- discovery ----------------------------------------------------------
 
-    def tables(self, refresh: bool = False) -> list[TableInfo]:
+    def tables(self, *, refresh: bool = False) -> list[TableInfo]:
         """Returns every table in SiStat (one request, cached on the client).
 
         :param refresh: fetch the list again instead of using the cached one.
