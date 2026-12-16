@@ -43,6 +43,13 @@ class Client:
         timeout: float = 60.0,
         transport: httpx.BaseTransport | None = None,
     ) -> None:
+        """Creates a client for the SiStat database.
+
+        :param lang: language code to query in, ``"en"`` or ``"sl"``.
+        :param api_root: root URL of the PxWeb API.
+        :param timeout: request timeout in seconds.
+        :param transport: HTTP transport to use instead of the default, e.g. a mock in tests.
+        """
         self.px = PxWebClient(api_root, DATABASE, lang, timeout=timeout, transport=transport, user_agent=USER_AGENT)
         self._tables: list[TableInfo] | None = None
 
@@ -56,9 +63,11 @@ class Client:
         self.px.close()
 
     def __enter__(self) -> Client:
+        """Returns this client, for use in a ``with`` block."""
         return self
 
     def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+        """Closes the client when the ``with`` block ends."""
         self.close()
 
     # -- discovery ----------------------------------------------------------
