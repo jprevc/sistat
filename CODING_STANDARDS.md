@@ -2,11 +2,12 @@
 
 Checks (run by the check command and CI):
 
-- **Imports sorted by ruff:** `ruff check` with `select = ["E", "W", "F", "I", "B", "UP", "SIM"]`.
+- **Imports sorted by ruff:** `ruff check` with `select = ["E", "W", "F", "I", "B", "UP", "SIM", "D1"]`.
 - **The whole repo is type-checked:** `mypy .` covers source and tests, with `disallow_untyped_defs` and `disallow_incomplete_defs`. Every function, tests and fixtures included, is fully annotated; a test returns `-> None`.
 
 Standards (reviewed):
 
+- **Every Python file, scripts included:** every Python rule here binds every Python file, including extension-less scripts (`bin/`, `scripts/`, `host/`); a finding in a script is a finding like any other. Ruff's `D1` rules enforce the missing docstrings in the check command.
 - **Docstrings are reST:** parameters, returns and raises use field lists (`:param name:`, `:returns:`, `:raises Type:`), not Google or NumPy sections.
 - **A data class's docstring describes the class:** it opens with what the class is and lists its fields, such as "One results page, as read by a page reader: its Items, reported count and blocked flag." An opener like "What a page reader makes of one page" is a finding.
 - **Type hints say what the code does:** a reader should learn from the signature what the function is for.
