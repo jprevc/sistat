@@ -5,6 +5,7 @@
 ### Breaking
 
 - `Client.tables()`: `refresh` is now keyword-only; write `tables(refresh=True)`.
+- `Client` no longer takes a `transport` argument; it existed only so tests could inject a mock.
 
 ## 0.2.0
 

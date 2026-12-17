@@ -5,8 +5,10 @@ from typing import Any
 
 import httpx
 import pytest
+from pxweb import PxWebClient
 from pxweb.testing import FakePxWeb
 
+import sistat.client
 from sistat import Client
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -36,7 +38,18 @@ def fake() -> FakePxWeb:
 
 
 @pytest.fixture
-def client(fake: FakePxWeb) -> Iterator[Client]:
+def fake_transport(fake: FakePxWeb, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Makes every ``Client`` talk to the fake server, by patching the ``PxWebClient`` it builds."""
+
+    def build_pxweb_client(*args: Any, **kwargs: Any) -> PxWebClient:  # Any: forwarded as-is to PxWebClient
+        """Returns a real ``PxWebClient`` whose transport is the fake server."""
+        return PxWebClient(*args, transport=httpx.MockTransport(fake), **kwargs)
+
+    monkeypatch.setattr(sistat.client, "PxWebClient", build_pxweb_client)
+
+
+@pytest.fixture
+def client(fake_transport: None) -> Iterator[Client]:
     """Yields a client wired to the fake server, closed afterwards."""
-    with Client(transport=httpx.MockTransport(fake)) as c:
+    with Client() as c:
         yield c
