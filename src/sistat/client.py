@@ -20,18 +20,18 @@ def table_id(table: str) -> str:
     :param table: a table id, with or without the ``.px`` suffix, in any case.
     :returns: the id upper-cased, with the ``.px`` suffix.
     """
-    t = table.strip()
-    if t.lower().endswith(".px"):
-        t = t[:-3]
-    return t.upper() + ".px"
+    stripped_id = table.strip()
+    if stripped_id.lower().endswith(".px"):
+        stripped_id = stripped_id[:-3]
+    return stripped_id.upper() + ".px"
 
 
 class Client:
     """Client for the SiStat database of the Statistical Office of Slovenia (SURS).
 
-    >>> c = Client(lang="en")
-    >>> c.search("air temperature")
-    >>> records = c.get_records("0156101S", {"METEOROLOGICAL STATION": "Ljubljana, Bežigrad"})
+    >>> client = Client(lang="en")
+    >>> client.search("air temperature")
+    >>> records = client.get_records("0156101S", {"METEOROLOGICAL STATION": "Ljubljana, Bežigrad"})
     """
 
     def __init__(
@@ -63,7 +63,9 @@ class Client:
         """Returns this client, for use in a ``with`` block."""
         return self
 
-    def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None:
+    def __exit__(
+        self, exception_type: type[BaseException] | None, exception: BaseException | None, traceback: TracebackType | None
+    ) -> None:
         """Closes the client when the ``with`` block ends."""
         self.close()
 
@@ -76,7 +78,7 @@ class Client:
         :returns: the tables, excluding folders.
         """
         if self._tables is None or refresh:
-            self._tables = [t for t in self.px.tables() if t.type == "t"]
+            self._tables = [table_info for table_info in self.px.tables() if table_info.type == "t"]
         return self._tables
 
     def search(self, text: str) -> list[TableInfo]:
@@ -86,7 +88,7 @@ class Client:
         :returns: the matching tables; empty if none match.
         """
         words = fold(text).split()
-        return [t for t in self.tables() if all(w in fold(f"{t.id} {t.text}") for w in words)]
+        return [table_info for table_info in self.tables() if all(word in fold(f"{table_info.id} {table_info.text}") for word in words)]
 
     def metadata(self, table: str) -> TableMetadata:
         """Returns the variables and values of a table.

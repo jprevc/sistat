@@ -51,5 +51,5 @@ def fake_transport(fake: FakePxWeb, monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def client(fake_transport: None) -> Iterator[Client]:
     """Yields a client wired to the fake server, closed afterwards."""
-    with Client() as c:
-        yield c
+    with Client() as client:
+        yield client
