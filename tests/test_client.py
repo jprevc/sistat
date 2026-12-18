@@ -1,4 +1,3 @@
-import httpx
 import pxweb
 import pytest
 from pxweb.testing import FakePxWeb
@@ -14,8 +13,9 @@ def test_table_id_normalisation() -> None:
     assert table_id("0156101s.PX") == "0156101S.px"
 
 
+@pytest.mark.usefixtures("fake_transport")
 def test_constructing_a_client_makes_no_request(fake: FakePxWeb) -> None:
-    with Client(transport=httpx.MockTransport(fake)):
+    with Client():
         pass
     assert fake.requests == []
 

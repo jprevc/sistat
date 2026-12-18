@@ -7,7 +7,6 @@ from importlib.metadata import version
 from types import TracebackType
 from typing import Any, Literal
 
-import httpx
 from pxweb import PxWebClient, Selection, TableInfo, TableMetadata, fold
 
 API_ROOT = "https://pxweb.stat.si/SiStatData/api/v1"
@@ -41,16 +40,14 @@ class Client:
         *,
         api_root: str = API_ROOT,
         timeout: float = 60.0,
-        transport: httpx.BaseTransport | None = None,
     ) -> None:
         """Creates a client for the SiStat database.
 
         :param lang: language code to query in, ``"en"`` or ``"sl"``.
         :param api_root: root URL of the PxWeb API.
         :param timeout: request timeout in seconds.
-        :param transport: HTTP transport to use instead of the default, e.g. a mock in tests.
         """
-        self.px = PxWebClient(api_root, DATABASE, lang, timeout=timeout, transport=transport, user_agent=USER_AGENT)
+        self.px = PxWebClient(api_root, DATABASE, lang, timeout=timeout, user_agent=USER_AGENT)
         self._tables: list[TableInfo] | None = None
 
     @property
