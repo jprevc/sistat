@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues for jprevc/sistat, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues and PRs live in the private Forgejo project `jprevc/sistat`, used through the `fj` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
