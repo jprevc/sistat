@@ -4,11 +4,11 @@
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues for jprevc/sistat, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues and PRs live in the private Forgejo project `jprevc/sistat`, used through the `fj` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Uses the five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Uses the five triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Only `ready-for-agent` starts a run. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
