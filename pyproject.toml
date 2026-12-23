@@ -25,7 +25,6 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/jprevc/sistat"
 Repository = "https://github.com/jprevc/sistat"
-Issues = "https://github.com/jprevc/sistat/issues"
 
 [dependency-groups]
 dev = [

@@ -8,7 +8,7 @@ Issues and PRs live in the private Forgejo project `jprevc/sistat`, used through
 
 ### Triage labels
 
-Uses the five triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Only `ready-for-agent` starts a run. See `docs/agents/triage-labels.md`.
+Uses the five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
