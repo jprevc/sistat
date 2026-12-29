@@ -118,7 +118,9 @@ class Client:
 
         :param table: a table id, with or without the ``.px`` suffix, in any case.
         :param selections: which values to fetch per variable; ``None`` fetches everything.
-        :param codes: use value codes instead of labels in the records.
-        :returns: one dict per cell, keyed by variable, plus ``"value"``.
+        :param codes: also add a ``<variable>_code`` key per variable with the raw value code;
+            the label keys stay as they are.
+        :returns: one dict per cell, keyed by variable label, plus ``"value"``; with ``codes=True``
+            also a ``<variable>_code`` key per variable.
         """
         return self._pxweb_client.get_records(table_id(table), selections, codes=codes)

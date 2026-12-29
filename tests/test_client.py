@@ -74,6 +74,25 @@ def test_get_records_returns_long_records(client: Client) -> None:
     assert record["value"] == -0.9
 
 
+def test_get_records_with_codes_adds_a_code_key_per_variable(client: Client) -> None:
+    [record] = client.get_records(
+        "0156101S", {STATION: "Ljubljana, Bežigrad", "PERIOD, YEAR": "1981-1990", "MEASURE": "January"}, codes=True
+    )
+    assert set(record) == {
+        STATION,
+        f"{STATION}_code",
+        "PERIOD, YEAR",
+        "PERIOD, YEAR_code",
+        "MEASURE",
+        "MEASURE_code",
+        "value",
+    }
+    assert record[STATION] == "Ljubljana, Bežigrad"
+    assert record[f"{STATION}_code"] == "10"
+    assert record["MEASURE"] == "January"
+    assert record["MEASURE_code"] == "1"
+
+
 @pytest.mark.live
 def test_live_roundtrip() -> None:
     with Client() as client:
