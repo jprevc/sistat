@@ -81,9 +81,8 @@ into records. Errors are pxweb's (`PxWebError`, `APIError`, `QueryError`), re-ex
 
 ```bash
 uv sync
-uv run pytest            # offline tests against recorded fixtures
+uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest  # the checks CI runs (offline)
 uv run pytest -m live    # hits the real API
-uv run ruff check .
 ```
 
 Data © SURS, see their [terms of use](https://www.stat.si/StatWeb/en/StaticPages/Index/Copyright).
