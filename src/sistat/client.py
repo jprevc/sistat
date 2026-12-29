@@ -47,17 +47,17 @@ class Client:
         :param api_root: root URL of the PxWeb API.
         :param timeout: request timeout in seconds.
         """
-        self.px = PxWebClient(api_root, DATABASE, lang, timeout=timeout, user_agent=USER_AGENT)
+        self._pxweb_client = PxWebClient(api_root, DATABASE, lang, timeout=timeout, user_agent=USER_AGENT)
         self._tables: list[TableInfo] | None = None
 
     @property
     def lang(self) -> str:
         """Returns the language code the client queries in, ``"en"`` or ``"sl"``."""
-        return self.px.lang
+        return self._pxweb_client.lang
 
     def close(self) -> None:
         """Closes the underlying HTTP connection; the client can't be used afterwards."""
-        self.px.close()
+        self._pxweb_client.close()
 
     def __enter__(self) -> Client:
         """Returns this client, for use in a ``with`` block."""
@@ -78,7 +78,7 @@ class Client:
         :returns: the tables, excluding folders.
         """
         if self._tables is None or refresh:
-            self._tables = [table_info for table_info in self.px.tables() if table_info.type == "t"]
+            self._tables = [table_info for table_info in self._pxweb_client.tables() if table_info.type == "t"]
         return self._tables
 
     def search(self, text: str) -> list[TableInfo]:
@@ -96,7 +96,7 @@ class Client:
         :param table: a table id, with or without the ``.px`` suffix, in any case.
         :returns: the table's metadata.
         """
-        return self.px.metadata(table_id(table))
+        return self._pxweb_client.metadata(table_id(table))
 
     # -- data ---------------------------------------------------------------
 
@@ -121,4 +121,4 @@ class Client:
         :param codes: use value codes instead of labels in the records.
         :returns: one dict per cell, keyed by variable, plus ``"value"``.
         """
-        return self.px.get_records(table_id(table), selections, codes=codes)
+        return self._pxweb_client.get_records(table_id(table), selections, codes=codes)

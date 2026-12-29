@@ -6,6 +6,7 @@
 
 - `Client.tables()`: `refresh` is now keyword-only; write `tables(refresh=True)`.
 - `Client` no longer takes a `transport` argument; it existed only so tests could inject a mock.
+- `Client.px` is removed. The wrapped `PxWebClient` is now private, and every operation it served has a `Client` method.
 
 ## 0.2.0
 
